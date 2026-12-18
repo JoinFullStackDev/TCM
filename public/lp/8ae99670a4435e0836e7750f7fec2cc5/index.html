@@ -433,17 +433,156 @@ svg.i{width:26px;height:26px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .prep img{height:54px;width:auto}
 .close .by{margin-top:28px;font:500 16px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#8fa6c6}
 
-/* Portrait screens: a narrower stage with stacked layouts */
-.deck.portrait .slide{padding:64px 48px;overflow-y:auto}
-.deck.portrait .cols,.deck.portrait .duo,.deck.portrait .opts,.deck.portrait .pains{grid-template-columns:minmax(0,1fr);gap:28px;height:auto}
-.deck.portrait .tl{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}
-.deck.portrait .tl .rail,.deck.portrait .days,.deck.portrait .foot,.deck.portrait .syn,.deck.portrait .hint{position:static;margin-top:24px}
+/* Phones and narrow screens: real-size slides, one column, each slide scrolls; swipe sideways to change slide */
+.deck.portrait .slide{padding:60px 22px 120px!important;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;font-size:16px}
+.deck.portrait .slide [style*="grid-template-columns"],.deck.portrait .cols,.deck.portrait .duo,.deck.portrait .opts,.deck.portrait .pains,.deck.portrait .sec,.deck.portrait .optnotes,.deck.portrait .roles{grid-template-columns:minmax(0,1fr)!important;gap:20px!important;height:auto!important;margin-top:24px}
+.deck.portrait .cols{margin-top:0}
+.deck.portrait .slide [style*="padding-top:40px"]{padding-top:0!important}
+.deck.portrait h2{font-size:34px;max-width:none!important}
+.deck.portrait h3{font-size:18px}
+.deck.portrait .eyebrow{font-size:12px;margin-bottom:12px}
+.deck.portrait .lede{font-size:17px;margin-top:14px;max-width:none}
+.deck.portrait .syn{position:static;translate:none;display:block;margin-top:20px;font-size:13px}
+.deck.portrait .card{border-radius:14px}
+.deck.portrait .lift:hover{transform:none}
+/* 1 title + 14 close */
+.deck.portrait .title,.deck.portrait .close{justify-content:flex-start;height:auto;min-height:100%}
+.deck.portrait .title>*,.deck.portrait .close>*{flex-shrink:0}
+.deck.portrait .title>:first-child,.deck.portrait .close>:first-child{margin-top:auto}
+.deck.portrait .title>:last-child,.deck.portrait .close>:last-child{margin-bottom:auto}
+.deck.portrait .title h1{font-size:52px}
+.deck.portrait .title .tag{font-size:22px;margin-top:10px}
+.deck.portrait .markwrap{width:104px;height:104px;margin-bottom:28px}
+.deck.portrait .markwrap>svg{inset:12px;width:80px;height:80px}
+.deck.portrait .meta{margin-top:28px;gap:8px}
+.deck.portrait .meta span{font-size:13.5px;padding:8px 12px}
+.deck.portrait .hint{position:static;margin-top:36px;font-size:15px}
+.deck.portrait .close h2{font-size:54px}
+.deck.portrait .close .lede{font-size:19px}
+.deck.portrait .prep{margin-top:34px;padding:12px 18px;font-size:14px;gap:12px}
+.deck.portrait .prep img{height:40px}
+/* 2 tools: a chip cloud under the Hub card */
+.deck.portrait .const{height:auto;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.deck.portrait .const svg.lines{display:none}
+.deck.portrait .node{position:static;translate:none}
+.deck.portrait .node span{font-size:14px;padding:8px 12px;animation:none}
+.deck.portrait .hubnode{position:static;translate:none;order:-1;width:100%;padding:16px 18px;margin-bottom:6px;display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;align-items:center;text-align:left}
+.deck.portrait .hubnode svg{grid-row:span 2}
+.deck.portrait .hubnode svg{width:44px;height:44px;flex:none}
+.deck.portrait .hubnode b{font-size:21px;margin:0}
+.deck.portrait .hubnode small{margin:2px 0 0}
+/* 3 pains */
+.deck.portrait .pain{min-height:0;padding:20px;gap:8px}
+.deck.portrait .pain .ic{width:46px;height:46px;border-radius:13px;margin-bottom:4px}
+.deck.portrait .pain p{font-size:15px}
+.deck.portrait .fixline{font-size:18px;margin-top:24px}
+.deck.portrait .fixline svg{width:30px;height:30px;flex:none}
+/* 4 product window */
+.deck.portrait .points{margin-top:20px;gap:10px}
+.deck.portrait .points li{font-size:16px}
+.deck.portrait .win{font-size:13px}
+.deck.portrait .app{grid-template-columns:minmax(0,1fr)}
+.deck.portrait .side{display:none}
+.deck.portrait .pg{padding:14px;gap:10px}
+.deck.portrait .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.deck.portrait .kpi{padding:10px}
+.deck.portrait .kpi .v{font-size:20px}
+.deck.portrait .row2{grid-template-columns:minmax(0,1fr)}
+.deck.portrait .fc{height:110px}
+/* 5 heatmap */
+.deck.portrait .heat{grid-template-columns:84px repeat(5,minmax(0,1fr));gap:5px}
+.deck.portrait .heat .py{font-size:13px}
+.deck.portrait .heat .hd{font-size:11px}
+.deck.portrait .cell{height:36px;border-radius:8px}
+.deck.portrait .cell[data-tip]:hover::after{display:none}
+.deck.portrait .legend{flex-wrap:wrap;gap:8px 14px;font-size:12.5px}
+.deck.portrait .callout{position:static;margin-top:18px;width:auto;padding:14px 16px}
+.deck.portrait .callout b{font-size:17px}
+/* 6 denials */
+.deck.portrait .hb{gap:12px}
+.deck.portrait .hb .r{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"cd amt" "tr tr";gap:6px 12px}
+.deck.portrait .hb .cd{grid-area:cd;font-size:14px}
+.deck.portrait .hb .cd small{font-size:13px}
+.deck.portrait .hb .tr{grid-area:tr;height:14px}
+.deck.portrait .hb .amt{grid-area:amt;font-size:15px}
+.deck.portrait .win-card{padding:20px}
+.deck.portrait .win-card .big{font-size:40px}
+/* 7 portal + queue */
+.deck.portrait .panel{padding:16px;gap:12px}
+.deck.portrait .panel .ph{flex-wrap:wrap}
+.deck.portrait .track span{font-size:12px;gap:5px}
+.deck.portrait .track span b{width:22px;height:22px}
+.deck.portrait .track hr{margin:0 6px}
+.deck.portrait .msg{font-size:14px;max-width:92%}
+.deck.portrait .q-row{font-size:14px;gap:10px}
+.deck.portrait .q-row small{font-size:12.5px}
+.deck.portrait .av{width:32px;height:32px;line-height:32px;font-size:12px}
+.deck.portrait .sla{font-size:12px;padding:4px 7px}
+/* 8 built */
+.deck.portrait .chips{gap:8px}
+.deck.portrait .chip{font-size:14px;padding:8px 12px}
+.deck.portrait .sub{margin:22px 0 10px;font-size:12px}
+.deck.portrait .roles{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;margin-top:0}
+.deck.portrait .role{padding:14px}
+.deck.portrait .role p{font-size:13.5px}
+/* 9 timeline */
+.deck.portrait .days{position:static;text-align:left;margin-top:14px}
+.deck.portrait .days b{font-size:64px;display:inline}
+.deck.portrait .days span{font-size:15px;margin-left:8px}
+.deck.portrait .tl{grid-template-columns:minmax(0,1fr);gap:18px;margin-top:26px}
 .deck.portrait .tl .rail{display:none}
-.deck.portrait .title h1{font-size:96px}
-.deck.portrait .close h2{font-size:86px}
-.deck.portrait .callout{position:static;margin-top:20px;width:auto}
-.deck.portrait .const{height:560px}
-.deck.portrait .flow{height:520px}
+.deck.portrait .st{display:grid;grid-template-columns:38px minmax(0,1fr);column-gap:14px;row-gap:4px}
+.deck.portrait .st .k{grid-row:span 3;width:38px;height:38px;margin:0}
+.deck.portrait .st p{font-size:14.5px}
+.deck.portrait .foot{position:static;margin-top:24px;font-size:15px}
+/* 10 data + security */
+.deck.portrait .flow{height:auto;display:flex;flex-direction:column;gap:8px}
+.deck.portrait .flow svg.lines{display:none}
+.deck.portrait .sys{position:static;translate:none;width:100%;font-size:16px;padding:11px 14px}
+.deck.portrait .flow .hubnode{order:0;margin:6px 0 0}
+.deck.portrait .sec>div{padding:14px}
+.deck.portrait .sec b{font-size:16px}
+.deck.portrait .sec p{font-size:14px}
+/* 11 sidekick */
+.deck.portrait .jobs{margin-top:20px;gap:14px}
+.deck.portrait .jobs li{font-size:15px;padding:8px 10px;margin:-8px -10px}
+.deck.portrait .jobs b{font-size:17px}
+.deck.portrait .sk-sum{margin-top:18px;font-size:13px;flex-wrap:wrap}
+.deck.portrait .chat{height:540px;font-size:14.5px;border-radius:16px}
+.deck.portrait .chat-h{padding:12px 14px}
+.deck.portrait .chat-h .badge{display:none}
+.deck.portrait .chat-b{padding:0 12px}
+.deck.portrait .qb{max-width:90%}
+.deck.portrait .ab{max-width:100%}
+.deck.portrait .act{flex-wrap:wrap;gap:10px}
+.deck.portrait .act .aw{flex-basis:100%}
+.deck.portrait .chat-f{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;padding:10px 14px}
+.deck.portrait .tal b{font-size:20px}
+/* 12 options */
+.deck.portrait .opts{perspective:none}
+.deck.portrait .opt{padding:22px 20px;transform:none!important}
+.deck.portrait .opt h3{font-size:26px}
+.deck.portrait .opt ul{font-size:15px}
+.deck.portrait .opt .price b{font-size:32px}
+.deck.portrait .opt .tag{top:-14px;left:20px}
+.deck.portrait .save{font-size:14px}
+.deck.portrait .valnote,.deck.portrait .ownnote{font-size:14px}
+/* 13 next */
+.deck.portrait .need{gap:16px}
+.deck.portrait .need li .ic{width:42px;height:42px}
+.deck.portrait .need b{font-size:17px}
+.deck.portrait .need p{font-size:14.5px}
+.deck.portrait .steps4 li{font-size:16px;padding:14px 16px;gap:12px}
+.deck.portrait .steps4 .ck{width:34px;height:34px}
+/* controls */
+.hud button[hidden]{display:none}
+body.mobile .brandtag{display:none}
+body.mobile .hud{left:50%;right:auto;translate:-50% 0;padding:4px;width:max-content;background:rgba(7,14,27,.9)}
+.count{white-space:nowrap}
+body.mobile .hud.idle{opacity:1;transform:none}
+body.mobile .hud button{width:42px;height:42px}
+.hint .t{display:none}
+@media (pointer:coarse){.hint .k{display:none}.hint .t{display:inline}}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -483,7 +622,7 @@ svg.i{width:26px;height:26px;flex:none;fill:none;stroke:currentColor;stroke-widt
         <h1 data-a>ClearPath Hub</h1>
         <p class="tag" data-a>Your whole revenue cycle, in one place.</p>
         <div class="meta" data-a><span>Prepared for Austyn Sanchez, ClearPath Billing</span><span>By FullStack</span></div>
-        <div class="hint" data-a="f">Press <kbd>→</kbd> to begin</div>
+        <div class="hint" data-a="f"><span class="k">Press <kbd>→</kbd> to begin</span><span class="t">Swipe left to begin <kbd>→</kbd></span></div>
       </div>
     </section>
 
@@ -849,9 +988,9 @@ slides.forEach(s=>{let k=0;s.querySelectorAll('[data-a]').forEach(el=>{if(!el.st
 
 /* Fit the stage to the window */
 function fit(){
-  const W=innerWidth,H=innerHeight,portrait=W/H<.9;
-  deck.classList.toggle('portrait',portrait);
-  SW=portrait?820:1600;SH=portrait?Math.round(820*H/W):900;
+  const W=innerWidth,H=innerHeight,portrait=W/H<.9||W<760||H<520;
+  deck.classList.toggle('portrait',portrait);document.body.classList.toggle('mobile',portrait);
+  SW=portrait?W:1600;SH=portrait?H:900;
   stage.style.width=SW+'px';stage.style.height=SH+'px';
   const s=Math.min(W/SW,H/SH);
   stage.style.transform=`translate(${(W-SW*s)/2}px,${(H-SH*s)/2}px) scale(${s})`;
@@ -944,6 +1083,7 @@ function show(i,fromHash){
   if(kindChange&&was!==i&&!reduce&&!ov){sweep.classList.remove('run');void sweep.offsetWidth;sweep.classList.add('run')}
   countUp(slides[i]);
   if(slides[i].id==='sk')runChat();else stopChat();
+  if(deck.classList.contains('portrait'))slides[i].scrollTop=0;
 }
 const go=d=>{if(ov)return;const now=Date.now();if(now-lock<450)return;lock=now;show(cur+d)};
 
@@ -982,14 +1122,15 @@ addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0]
 
 /* Tilt and glare on option cards */
 document.querySelectorAll('.tilt').forEach(c=>{
-  c.addEventListener('mousemove',e=>{if(reduce||ov)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.setProperty('--ry',((x-.5)*10)+'deg');c.style.setProperty('--rx',((.5-y)*8)+'deg');c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%')});
+  c.addEventListener('mousemove',e=>{if(reduce||ov||deck.classList.contains('portrait'))return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.setProperty('--ry',((x-.5)*10)+'deg');c.style.setProperty('--rx',((.5-y)*8)+'deg');c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%')});
   c.addEventListener('mouseleave',()=>{c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')});
 });
 
 /* Controls fade when idle */
 const hud=$('#hud');let idleT;
 const wake=()=>{hud.classList.remove('idle');clearTimeout(idleT);idleT=setTimeout(()=>hud.classList.add('idle'),2600)};
-addEventListener('mousemove',wake);addEventListener('keydown',wake);wake();
+addEventListener('mousemove',wake);addEventListener('keydown',wake);addEventListener('touchstart',wake,{passive:true});wake();
+if(!document.fullscreenEnabled)$('#fsb').hidden=true;
 
 addEventListener('resize',fit);
 addEventListener('hashchange',()=>{const n=parseInt(location.hash.slice(1),10);if(n&&n-1!==cur)show(n-1,true)});
