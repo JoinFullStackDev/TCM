@@ -8,6 +8,7 @@ const PUBLIC_PATHS = [
   '/api/webhooks',
   '/api/agent-runs',       // auth handled in route handler (X-Clutch-Key or Supabase JWT)
   '/feedback',                 // public submission form page
+  '/lp/',                      // one-off static pitch pages in public/lp/<unguessable-slug>/ (no auth, noindex)
   '/api/feedback/projects',    // public project list for form dropdown
   '/api/agent-runs',           // dual-auth: Bearer token (Clutch) or session cookie
   '/api/cron/',                // internal cron endpoints
