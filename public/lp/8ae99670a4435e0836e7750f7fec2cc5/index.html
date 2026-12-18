@@ -395,7 +395,10 @@ svg.i{width:26px;height:26px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .addon small{font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--fg-faint)}
 .addon b{font-size:19px}
 .addon em{font-style:normal;font-size:15.5px;color:var(--fg-muted)}
-.addon .ap{font:500 16px var(--ui);color:var(--fg-muted);padding:8px 14px;border-radius:10px;background:var(--neutral-soft);white-space:nowrap}
+.addon .ap{display:flex;flex-direction:column;align-items:flex-end;gap:2px;font:500 13px var(--ui);color:var(--fg-muted);white-space:nowrap}
+.addon .ap b{font:600 26px/1 var(--mono);letter-spacing:-.03em;color:var(--fg)}
+.ownnote{display:flex;gap:12px;align-items:flex-start;max-width:600px;font-size:16px;line-height:1.45;color:var(--fg-muted);padding:12px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.ownnote svg{color:var(--brand);margin-top:1px}
 .terms .badge{height:36px;font-size:16px;padding:0 16px}
 
 /* 13 Next */
@@ -645,7 +648,7 @@ svg.i{width:26px;height:26px;flex:none;fill:none;stroke:currentColor;stroke-widt
         <div class="flow" id="flow"></div>
         <div class="sec">
           <div class="card lift" data-a="r"><svg class="i"><use href="#i-shield"/></svg><span><b>BAA in place</b><p>Signed before any real data reaches us.</p></span></div>
-          <div class="card lift" data-a="r"><svg class="i"><use href="#i-cloud"/></svg><span><b>Secure hosting</b><p>Encrypted, HIPAA-eligible, in your name.</p></span></div>
+          <div class="card lift" data-a="r"><svg class="i"><use href="#i-cloud"/></svg><span><b>Secure hosting</b><p>Encrypted, HIPAA-eligible, in your name from day one.</p></span></div>
           <div class="card lift" data-a="r"><svg class="i"><use href="#i-key"/></svg><span><b>MFA sign-in</b><p>For your team and every client user.</p></span></div>
           <div class="card lift" data-a="r"><svg class="i"><use href="#i-users"/></svg><span><b>Server-side roles</b><p>Clients see only their own facility.</p></span></div>
           <div class="card lift" data-a="r"><svg class="i"><use href="#i-list"/></svg><span><b>Audit log</b><p>Who viewed, changed or approved what.</p></span></div>
@@ -685,7 +688,7 @@ svg.i{width:26px;height:26px;flex:none;fill:none;stroke:currentColor;stroke-widt
     <section class="slide alt" data-title="Options" style="padding-top:68px">
       <div class="eyebrow" data-a>Options</div>
       <div class="opt-head"><h2 data-a style="max-width:none">Choose how to start.</h2>
-      <div class="terms" data-a="f" style="--d:2"><span class="badge">Hosting and support: monthly retainer</span><span class="badge">Cloud and AI usage at cost</span><span class="badge">Changes by simple change request</span></div></div>
+      <p class="ownnote" data-a="f" style="--d:2"><svg class="i"><use href="#i-cloud"/></svg><span>Your cloud environments (AWS, CI/CD and tooling) are set up in your name from day one. You own them and pay for them directly, separately from the build price.</span></p></div>
       <div class="opts">
         <article class="card opt tilt" data-a="s">
           <span class="glare"></span>
@@ -726,7 +729,7 @@ svg.i{width:26px;height:26px;flex:none;fill:none;stroke:currentColor;stroke-widt
           <div class="price"><b class="num" data-count="59000" data-pre="$" data-sep="1">$59,000</b><span>Paid when it starts</span></div>
         </article>
       </div>
-      <div class="addon" data-a="f" style="--d:7"><span class="ai"><svg class="i"><use href="#i-file"/></svg></span><span class="at"><small>Optional add-on · not included above</small><b>Invoice creation and online payment in the Hub</b><em>You invoice from your EHR today and the Hub shows those invoices. This adds creation and card payment in the Hub.</em></span><span class="ap">Quoted separately</span></div>
+      <div class="addon" data-a="f" style="--d:7"><span class="ai"><svg class="i"><use href="#i-file"/></svg></span><span class="at"><small>Optional add-on · not included above</small><b>Invoice creation and online payment in the Hub</b><em>You invoice from your EHR today and the Hub shows those invoices. This adds creation and card payment in the Hub.</em></span><span class="ap"><b class="num">$15,000</b>Optional</span></div>
     </section>
 
     <!-- 13 Next -->
