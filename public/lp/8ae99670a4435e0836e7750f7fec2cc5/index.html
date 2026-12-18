@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ClearPath Hub pitch</title>
+<meta name="claude:search" content="An animated slide deck pitching ClearPath Hub, a unified revenue-cycle platform, to ClearPath Billing. Fourteen full-screen slides cover the problem, the platform, payer cadence alerts, denials, the client portal, the prototype already built, the 90-day plan, integrations and security, the AI Sidekick, the options and next steps. Navigate with arrow keys, swipe or the controls, with an overview grid; styled like a keynote presentation in navy and royal blue.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,650;12..96,750&family=Geist:wght@400;500;600&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* ClearPath Hub design tokens (packages/ui/src/styles/globals.css) */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f6fa,#0a1220);--surface:light-dark(#fff,#101a2b);--surface-2:light-dark(#f7f9fc,#142135);--surface-3:light-dark(#edf2f8,#19283f);
+--line:light-dark(#dce4ee,#22334d);--line-strong:light-dark(#c3cfdd,#304562);
+--fg:light-dark(#0f1c2e,#e5ecf6);--fg-muted:light-dark(#4c5d72,#a0b0c6);--fg-faint:light-dark(#5c6d82,#8c9db4);
+--brand:light-dark(#2f70c5,#6b9ef0);--brand-hover:light-dark(#25589a,#8db5f5);--brand-fg:light-dark(#fff,#071631);--brand-soft:light-dark(#e6eefa,rgba(107,158,240,.14));--brand-ink:light-dark(#25589a,#9dbdf6);
+--brand-2:light-dark(#0699d4,#4cc0ef);--brand-2-soft:light-dark(#e0f2fa,rgba(76,192,239,.13));--brand-3:light-dark(#99cc33,#a8d74f);
+--attn:light-dark(#a8520a,#f3a742);--attn-soft:light-dark(#fcefdf,rgba(243,167,66,.13));--danger:light-dark(#b3232e,#f2777e);--danger-soft:light-dark(#fbe8e9,rgba(242,119,126,.13));
+--success:light-dark(#4a7a12,#a8d74f);--success-soft:light-dark(#eef6dc,rgba(168,215,79,.12));--info:light-dark(#0a6f9c,#4cc0ef);--info-soft:light-dark(#e0f2fa,rgba(76,192,239,.13));--neutral-soft:light-dark(#edf1f6,#1a2940);
+--c1:light-dark(#2f70c5,#6b9ef0);--c2:light-dark(#0699d4,#4cc0ef);--c3:light-dark(#d07a1f,#f2a33a);--c4:light-dark(#7a5bd0,#a98bff);--c5:light-dark(#7fae22,#a8d74f);--c6:light-dark(#c2457a,#f0789f);
+--navy:#0d1b33;--navy-2:#070e1b;--side-fg:#c8d4e6;--side-muted:#8195b2;--side-active:rgba(6,153,212,.16);--side-active-fg:#7fd0f3;
+--shadow:light-dark(0 1px 2px rgba(15,28,46,.05),0 1px 2px rgba(0,0,0,.4)),light-dark(0 10px 30px -14px rgba(15,28,46,.18),0 12px 34px -14px rgba(0,0,0,.6));
+--shadow-up:light-dark(0 2px 4px rgba(15,28,46,.06),0 2px 4px rgba(0,0,0,.4)),light-dark(0 26px 50px -20px rgba(15,28,46,.32),0 28px 56px -20px rgba(0,0,0,.75));
+--ease:cubic-bezier(.16,1,.3,1);--ui:'Geist',system-ui,sans-serif;--display:'Bricolage Grotesque','Geist',system-ui,sans-serif;--mono:'Geist Mono',ui-monospace,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--navy-2);color:var(--fg);font:20px/1.5 var(--ui);-webkit-font-smoothing:antialiased;overflow:hidden}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:var(--display);font-weight:650;letter-spacing:-.03em;line-height:1.02}
+h2{font-size:64px;max-width:16ch}
+h3{font:600 23px/1.25 var(--ui);letter-spacing:-.01em}
+button{font:inherit;color:inherit}
+svg.i{width:26px;height:26px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.eyebrow{font:600 15px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--brand-ink);margin-bottom:22px}
+.lede{font-size:25px;line-height:1.45;color:var(--fg-muted);max-width:30ch;margin-top:26px}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.syn{position:absolute;left:50%;translate:-50% 0;bottom:34px;font-size:15px;color:var(--fg-faint)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.lift{transition:transform .5s var(--ease),box-shadow .5s var(--ease),border-color .3s}
+.lift:hover{transform:translateY(-8px);box-shadow:var(--shadow-up);border-color:color-mix(in srgb,var(--brand) 55%,var(--line))}
+.badge{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 13px;border-radius:999px;font:500 16px/1 var(--ui);background:var(--neutral-soft);color:var(--fg-muted);white-space:nowrap}
+.badge i{width:8px;height:8px;border-radius:50%;background:currentColor}
+.ok{background:var(--success-soft);color:var(--success)}.bad{background:var(--danger-soft);color:var(--danger)}.attn{background:var(--attn-soft);color:var(--attn)}.info{background:var(--info-soft);color:var(--info)}.pri{background:var(--brand-soft);color:var(--brand-ink)}
+.prov{display:inline-flex;align-items:center;gap:6px;font:500 14px/1 var(--mono);color:var(--fg-faint);padding:6px 9px;border:1px dashed var(--line-strong);border-radius:8px;white-space:nowrap;transition:color .25s,border-color .25s,background .25s}
+.prov:hover{color:var(--brand-ink);border-color:var(--brand);background:var(--brand-soft)}
+
+/* Deck and stage */
+.deck{position:fixed;inset:0;overflow:hidden;background:radial-gradient(1200px 700px at 70% 0%,#14325e 0%,transparent 60%),var(--navy-2)}
+.stage{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0}
+.slide{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--fg);padding:96px 112px;opacity:0;visibility:hidden;transform:translateX(90px);transform-origin:0 0;
+  transition:transform 1.1s var(--ease),opacity .7s ease,visibility 0s linear 1.1s,box-shadow .4s,border-radius .6s var(--ease)}
+.slide.before{transform:translateX(-90px)}
+.slide.active{opacity:1;visibility:visible;transform:none;transition:transform 1.1s var(--ease),opacity .8s ease .08s,visibility 0s,box-shadow .4s,border-radius .6s var(--ease)}
+.slide.alt{background:var(--surface)}
+.slide.navy{background:radial-gradient(1000px 600px at 85% -10%,rgba(6,153,212,.32),transparent 60%),linear-gradient(155deg,#1c4b8c 0%,#0d1b33 58%,#070e1b 100%);color:#fff;--fg:#fff;--fg-muted:#c8d4e6;--fg-faint:#8fa6c6;--brand-ink:#7fd0f3}
+.slide.navy .eyebrow{color:var(--side-active-fg)}
+
+/* Entrance choreography: runs each time a slide becomes active */
+.slide.active [data-a]{animation:var(--an,rise) 1s var(--ease) backwards;animation-delay:calc(var(--d,0) * 85ms + 280ms)}
+[data-a=l]{--an:fromL}[data-a=r]{--an:fromR}[data-a=s]{--an:pop}[data-a=f]{--an:fade}[data-a=w]{--an:wipe}
+@keyframes rise{from{opacity:0;transform:translateY(34px)}}
+@keyframes fromL{from{opacity:0;transform:translateX(-46px)}}
+@keyframes fromR{from{opacity:0;transform:translateX(46px)}}
+@keyframes pop{from{opacity:0;transform:scale(.86)}}
+@keyframes fade{from{opacity:0}}
+@keyframes wipe{from{opacity:0;clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes gx{from{transform:scaleX(0)}}
+@keyframes gy{from{transform:scaleY(0)}}
+@keyframes draw{from{stroke-dashoffset:1}}
+@keyframes float{to{transform:translateY(-10px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spinang{to{--ang:360deg}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--attn) 55%,transparent)}70%,100%{box-shadow:0 0 0 18px transparent}}
+@keyframes blink{50%{opacity:.25}}
+@keyframes pan{to{transform:translate(-80px,-80px)}}
+@keyframes drift{50%{transform:translate(60px,40px) scale(1.08)}}
+.draw{stroke-dasharray:1;stroke-dashoffset:0}
+.slide.active .draw{animation:draw 1.6s var(--ease) backwards;animation-delay:calc(var(--d,0) * 85ms + 380ms)}
+
+/* Sweep between slide kinds */
+.sweep{position:absolute;inset:0;z-index:20;pointer-events:none;background:linear-gradient(90deg,#0699d4,#2f70c5 60%,#0d1b33);clip-path:inset(0 100% 0 0)}
+.sweep.run{animation:sweep .95s cubic-bezier(.7,0,.2,1)}
+@keyframes sweep{0%{clip-path:inset(0 100% 0 0)}48%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 0 100%)}}
+
+/* HUD */
+.hud{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;gap:4px;padding:6px;border-radius:14px;background:rgba(7,14,27,.72);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(12px);color:#dfe8f5;transition:opacity .5s,transform .5s var(--ease)}
+.hud.idle{opacity:.18;transform:translateY(6px)}
+.hud:hover{opacity:1;transform:none}
+.hud button{width:44px;height:44px;border:0;border-radius:10px;background:transparent;cursor:pointer;display:grid;place-items:center;transition:background .2s,transform .2s}
+.hud button:hover{background:rgba(255,255,255,.1)}
+.hud button:active{transform:scale(.92)}
+.hud button:focus-visible{outline:2px solid #7fd0f3;outline-offset:1px}
+.hud svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.count{font:500 14px var(--mono);padding:0 10px;min-width:74px;text-align:center;letter-spacing:.02em}
+.prog{position:fixed;left:0;top:0;height:3px;z-index:30;background:linear-gradient(90deg,#0699d4,#99cc33);width:0;transition:width .9s var(--ease)}
+.brandtag{position:fixed;left:max(20px,env(safe-area-inset-left));bottom:max(22px,env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;gap:10px;color:#c8d4e6;font:500 14px var(--ui);opacity:.75;pointer-events:none;transition:opacity .4s}
+.brandtag svg{width:26px;height:26px}
+.hud.idle~.brandtag{opacity:.2}
+
+/* Overview */
+.deck.ov .slide{opacity:1;visibility:visible;cursor:pointer;border-radius:28px;box-shadow:0 30px 60px -30px rgba(0,0,0,.8);transition:transform .8s var(--ease),opacity .4s,box-shadow .3s,border-radius .6s var(--ease)}
+.deck.ov .slide *{pointer-events:none}
+.deck.ov .slide:hover{box-shadow:0 0 0 10px #7fd0f3,0 40px 80px -30px rgba(0,0,0,.9)}
+.deck.ov .slide.active{box-shadow:0 0 0 10px #99cc33,0 30px 60px -30px rgba(0,0,0,.8)}
+
+/* Shared layouts */
+.cols{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:72px;align-items:center;height:100%}
+.cols.wide{grid-template-columns:minmax(0,520px) minmax(0,1fr)}
+
+/* 1 Title */
+.t-grid{position:absolute;inset:-100px;background-image:linear-gradient(rgba(127,208,243,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(127,208,243,.08) 1px,transparent 1px);background-size:80px 80px;animation:pan 14s linear infinite;mask-image:radial-gradient(ellipse at 60% 40%,#000 20%,transparent 70%)}
+.orb{position:absolute;border-radius:50%;pointer-events:none;animation:drift 12s ease-in-out infinite}
+.orb.a{width:620px;height:620px;right:-120px;top:-160px;background:radial-gradient(circle,rgba(6,153,212,.42),transparent 65%)}
+.orb.b{width:520px;height:520px;left:-160px;bottom:-220px;background:radial-gradient(circle,rgba(153,204,51,.2),transparent 65%);animation-delay:-6s}
+.title{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center}
+.markwrap{position:relative;width:150px;height:150px;margin-bottom:44px}
+.markwrap>svg{position:absolute;inset:15px;width:120px;height:120px}
+.ring{position:absolute;inset:0;border-radius:50%;border:2px dashed rgba(127,208,243,.45);animation:spin 24s linear infinite}
+.ring::after{content:"";position:absolute;top:-7px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#99cc33;box-shadow:0 0 18px #99cc33}
+.title h1{font-size:150px;font-weight:750;letter-spacing:-.045em}
+.title .tag{font:500 40px/1.2 var(--display);color:#c8d4e6;margin-top:18px;letter-spacing:-.02em}
+.meta{display:flex;gap:14px;margin-top:56px;flex-wrap:wrap}
+.meta span{padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.18);font-size:18px;color:#dfe8f5;background:rgba(255,255,255,.04)}
+.hint{position:absolute;right:0;bottom:0;display:flex;align-items:center;gap:12px;font-size:17px;color:#8fa6c6}
+.hint kbd{display:inline-grid;place-items:center;width:44px;height:40px;border:1px solid rgba(255,255,255,.3);border-bottom-width:3px;border-radius:9px;font:600 18px var(--mono);color:#fff;animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(6px)}}
+
+/* 2 Constellation */
+.const{position:relative;height:640px}
+.const svg.lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.const .ln{fill:none;stroke:var(--line-strong);stroke-width:1.6}
+.const .dot{fill:var(--brand-2)}
+.node{position:absolute;translate:-50% -50%}
+.node span{display:block;padding:13px 19px;border-radius:13px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);font:500 19px var(--ui);white-space:nowrap;animation:float 3.4s ease-in-out infinite alternate;transition:border-color .3s,color .3s,background .3s}
+.node span:hover{border-color:var(--brand);color:var(--brand-ink);background:var(--brand-soft)}
+.hubnode{position:absolute;left:50%;top:50%;translate:-50% -50%;width:270px;padding:26px;border-radius:24px;background:linear-gradient(150deg,#2f70c5,#0d1b33 75%);color:#fff;text-align:center;box-shadow:0 30px 60px -24px rgba(13,27,51,.6),0 0 0 10px color-mix(in srgb,var(--brand-2) 16%,transparent)}
+.hubnode svg{width:64px;height:64px}
+.hubnode b{display:block;font:650 28px/1.1 var(--display);letter-spacing:-.02em;margin-top:12px}
+.hubnode small{display:block;color:#8fa6c6;font-size:15px;margin-top:6px}
+
+/* 3 Pains */
+.pains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:64px}
+.pain{padding:40px 36px;display:flex;flex-direction:column;gap:16px;min-height:330px}
+.pain .ic{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;margin-bottom:12px}
+.pain .ic svg{width:30px;height:30px}
+.pain p{color:var(--fg-muted);font-size:20px}
+.pain:hover .ic{transform:rotate(-6deg) scale(1.08)}
+.pain .ic{transition:transform .5s var(--ease)}
+.fixline{margin-top:44px;font:600 26px var(--display);letter-spacing:-.02em;display:flex;align-items:center;gap:14px;color:var(--brand-ink)}
+.fixline svg{width:40px;height:40px}
+
+/* 4 Product window */
+.win{border-radius:20px;overflow:hidden;background:var(--bg);border:1px solid rgba(255,255,255,.16);box-shadow:0 60px 120px -40px rgba(0,0,0,.75);color:var(--fg);font-size:15px;line-height:1.45;--fg:light-dark(#0f1c2e,#e5ecf6);--fg-muted:light-dark(#4c5d72,#a0b0c6);--fg-faint:light-dark(#5c6d82,#8c9db4);--brand-ink:light-dark(#25589a,#9dbdf6)}
+.win-bar{display:flex;align-items:center;gap:7px;padding:12px 16px;background:var(--surface-3);border-bottom:1px solid var(--line)}
+.win-bar i{width:12px;height:12px;border-radius:50%;background:var(--line-strong)}
+.win-bar i:nth-child(1){background:#f2777e}.win-bar i:nth-child(2){background:#f3a742}.win-bar i:nth-child(3){background:#a8d74f}
+.win-bar span{margin-left:12px;font:500 13px var(--mono);color:var(--fg-faint)}
+.app{display:grid;grid-template-columns:176px minmax(0,1fr)}
+.side{background:var(--navy);padding:14px 10px;display:flex;flex-direction:column;gap:2px}
+.side .h{font:600 11px/1 var(--mono);letter-spacing:.12em;color:var(--side-muted);text-transform:uppercase;padding:14px 10px 6px}
+.side a{display:block;padding:7px 10px;border-radius:8px;color:var(--side-fg);font:500 14px/1.2 var(--ui);transition:background .2s,color .2s;cursor:default}
+.side a:hover{background:rgba(255,255,255,.06)}
+.side a.on{background:var(--side-active);color:var(--side-active-fg)}
+.pg{padding:20px;display:flex;flex-direction:column;gap:14px}
+.pg .e{font:600 11px/1.2 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--fg-muted)}
+.pg .t{font:650 26px/1.1 var(--display);letter-spacing:-.02em;margin-top:4px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.kpi{padding:14px;border-radius:12px;display:flex;flex-direction:column;gap:4px}
+.kpi .v{font:600 26px/1.1 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.kpi .dl{font:500 12.5px var(--mono)}
+.up{color:var(--success)}.dn{color:var(--danger)}
+.row2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:10px}
+.row2>.card{border-radius:12px}
+.ch{padding:12px 14px;border-bottom:1px solid var(--line);font-weight:600;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.alert{display:flex;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);align-items:flex-start;transition:background .2s}
+.alert:hover{background:var(--surface-2)}
+.alert:last-child{border-bottom:0}
+.alert .dt{width:9px;height:9px;border-radius:50%;margin-top:6px;flex:none}
+.alert small{display:block;color:var(--fg-muted);font-size:13px}
+.fc{display:flex;align-items:flex-end;gap:7px;height:150px;padding:14px}
+.fc div{flex:1;border-radius:4px 4px 0 0;background:var(--c1);transform-origin:bottom}
+.fc div.p{background:repeating-linear-gradient(135deg,var(--brand-soft) 0 5px,transparent 5px 10px);border:1.5px dashed var(--brand)}
+.slide.active .fc div{animation:gy 1.1s var(--ease) backwards;animation-delay:calc(var(--d,0) * 70ms + 900ms)}
+.points{list-style:none;padding:0;margin:40px 0 0;display:flex;flex-direction:column;gap:18px}
+.points li{display:flex;gap:14px;align-items:center;font-size:21px;color:#dfe8f5}
+.points svg{color:var(--side-active-fg)}
+
+/* 5 Heatmap */
+.heat{display:grid;grid-template-columns:150px repeat(5,minmax(0,1fr));gap:10px;align-items:center}
+.heat .hd{font:600 15px var(--mono);color:var(--fg-muted);text-align:center;letter-spacing:.04em}
+.heat .py{font:500 19px var(--ui)}
+.cell{height:62px;border-radius:12px;background:var(--neutral-soft);position:relative;transition:transform .3s var(--ease),box-shadow .3s}
+.cell:hover{transform:scale(1.08);box-shadow:var(--shadow-up);z-index:2}
+.cell.l1{background:color-mix(in srgb,var(--c2) 28%,var(--surface))}.cell.l2{background:color-mix(in srgb,var(--c2) 58%,var(--surface))}.cell.l3{background:var(--c2)}
+.cell.x{background:var(--attn-soft);outline:2.5px solid var(--attn);outline-offset:-2.5px}
+.slide.active .cell.x{animation:pop .8s var(--ease) backwards,pulse 1.8s ease-out 2.2s infinite;animation-delay:calc(var(--d,0) * 85ms + 280ms),2.2s}
+.cell[data-tip]:hover::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 10px);translate:-50% 0;white-space:nowrap;padding:8px 12px;border-radius:9px;background:var(--navy);color:#fff;font:500 14px var(--ui);box-shadow:var(--shadow-up)}
+.callout{position:absolute;padding:20px 22px;border-radius:16px;background:var(--navy);color:#fff;width:330px;box-shadow:0 30px 60px -24px rgba(13,27,51,.7)}
+.callout .k{font:600 13px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#f3a742}
+.callout b{display:block;font:600 21px/1.3 var(--ui);margin-top:8px}
+.callout small{display:block;color:#8fa6c6;font-size:15px;margin-top:6px}
+.legend{display:flex;gap:18px;margin-top:22px;font-size:15px;color:var(--fg-muted);align-items:center}
+.legend i{display:inline-block;width:18px;height:18px;border-radius:5px;vertical-align:-3px;margin-right:6px}
+
+/* 6 Denials */
+.hb{display:flex;flex-direction:column;gap:18px}
+.hb .r{display:grid;grid-template-columns:250px minmax(0,1fr) 120px;gap:20px;align-items:center;padding:6px 10px;margin:0 -10px;border-radius:12px;transition:background .25s}
+.hb .r:hover{background:var(--surface-2)}
+.hb .cd{font:600 17px var(--mono)}
+.hb .cd small{display:block;font:400 16px var(--ui);color:var(--fg-muted)}
+.hb .tr{height:22px;border-radius:99px;background:var(--neutral-soft);overflow:hidden}
+.hb .tr i{display:block;height:100%;border-radius:99px;transform-origin:left;background:var(--c1)}
+.slide.active .hb .tr i{animation:gx 1.4s var(--ease) backwards;animation-delay:calc(var(--d,0) * 85ms + 500ms)}
+.hb .amt{font:600 19px var(--mono);text-align:right}
+.hb .amt small{display:block;font:500 14px var(--mono);color:var(--fg-muted)}
+.win-card{padding:30px;display:flex;flex-direction:column;gap:14px;border-color:color-mix(in srgb,var(--brand) 40%,var(--line))}
+.win-card .big{font:650 54px/1 var(--display);letter-spacing:-.03em}
+.fakebtn{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 20px;border-radius:11px;background:var(--brand);color:var(--brand-fg);font-weight:500;cursor:pointer;transition:transform .3s var(--ease),box-shadow .3s,background .2s}
+.fakebtn:hover{transform:translateY(-2px);box-shadow:0 14px 28px -12px var(--brand);background:var(--brand-hover)}
+.fakebtn svg{width:20px;height:20px;transition:transform .3s var(--ease)}
+.fakebtn:hover svg{transform:translateX(4px)}
+
+/* 7 Portal + queue */
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:52px}
+.panel{padding:26px;display:flex;flex-direction:column;gap:16px}
+.panel .ph{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.track{display:flex;align-items:center;gap:0}
+.track span{display:flex;align-items:center;gap:8px;font:500 15px var(--ui);color:var(--fg-faint)}
+.track span b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--neutral-soft);color:var(--fg-faint);font:600 13px var(--mono)}
+.track hr{flex:1;border:0;height:2px;background:var(--line);margin:0 10px}
+.slide.active .track span{animation:lit .5s ease forwards;animation-delay:calc(var(--d,0) * 85ms + 300ms)}
+@keyframes lit{to{color:var(--fg)}}
+.track span.done b{background:var(--success-soft);color:var(--success)}
+.msgs{display:flex;flex-direction:column;gap:10px}
+.msg{padding:12px 15px;border-radius:14px;background:var(--surface-3);max-width:84%;font-size:17px;transition:transform .3s var(--ease)}
+.msg:hover{transform:scale(1.02)}
+.msg.me{align-self:flex-end;background:var(--brand-soft);color:var(--brand-ink)}
+.msg small{display:block;font:500 13px var(--mono);color:var(--fg-faint);margin-bottom:3px}
+.q-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:13px 4px;border-bottom:1px solid var(--line);transition:background .2s,padding .3s var(--ease)}
+.q-row:hover{background:var(--surface-2);padding-inline:12px}
+.q-row:last-child{border-bottom:0}
+.q-row small{display:block;color:var(--fg-muted);font-size:15px}
+.av{width:38px;height:38px;border-radius:50%;background:var(--brand-soft);color:var(--brand-ink);font:600 14px/38px var(--mono);text-align:center}
+.sla{font:600 15px var(--mono);padding:6px 10px;border-radius:8px}
+
+/* 8 Built */
+.chips{display:flex;flex-wrap:wrap;gap:12px}
+.chip{padding:12px 18px;border-radius:12px;background:var(--surface);border:1px solid var(--line);font:500 19px var(--ui);box-shadow:var(--shadow);transition:transform .35s var(--ease),border-color .3s,background .3s,color .3s;cursor:default}
+.chip:hover{transform:translateY(-4px) rotate(-1.5deg);border-color:var(--brand);color:var(--brand-ink)}
+.chip.pt{background:var(--brand-2-soft);border-color:transparent;color:var(--info)}
+.sub{font:600 14px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--fg-muted);margin:34px 0 16px}
+.roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.role{padding:20px 22px}
+.role p{color:var(--fg-muted);font-size:17px;margin-top:6px}
+.mini{margin-top:18px;border-radius:14px;overflow:hidden;border:1px solid var(--line);display:grid;grid-template-columns:64px minmax(0,1fr);height:118px;animation:theme 6s ease-in-out infinite}
+.mini .ms{background:#0d1b33}
+.mini .mm{padding:14px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.mini .mb{height:12px;border-radius:99px;animation:themebar 6s ease-in-out infinite}
+.mini .mb:nth-child(2){width:62%;opacity:.7}.mini .mb:nth-child(3){width:40%;opacity:.5}
+@keyframes theme{0%,42%{background:#f3f6fa}50%,92%{background:#0a1220}100%{background:#f3f6fa}}
+@keyframes themebar{0%,42%{background:#2f70c5}50%,92%{background:#6b9ef0}100%{background:#2f70c5}}
+.mini-l{display:flex;justify-content:space-between;font:500 15px var(--mono);color:var(--fg-muted);margin-top:10px}
+
+/* 9 Timeline */
+.tl{position:relative;margin-top:84px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px}
+.tl .rail{position:absolute;left:22px;right:22px;top:22px;height:3px;background:var(--line);border-radius:3px}
+.tl .rail i{position:absolute;inset:0;background:linear-gradient(90deg,var(--brand-2),var(--brand),var(--brand-3));transform-origin:left;border-radius:3px}
+.slide.active .tl .rail i{animation:gx 2.4s cubic-bezier(.65,0,.35,1) backwards .5s}
+.st{position:relative;display:flex;flex-direction:column;gap:10px;padding:0 6px 0 0}
+.st .k{width:46px;height:46px;border-radius:50%;background:var(--surface);border:3px solid var(--brand);display:grid;place-items:center;color:var(--brand);margin-bottom:18px;transition:transform .4s var(--ease),background .3s,color .3s}
+.st:hover .k{transform:scale(1.15);background:var(--brand);color:var(--brand-fg)}
+.st .k svg{width:22px;height:22px;stroke-width:2.4}
+.st p{color:var(--fg-muted);font-size:17.5px}
+.st .out{margin-top:6px;font:500 14px var(--mono);color:var(--brand-ink)}
+.slide.active .st{animation:rise .9s var(--ease) backwards;animation-delay:calc(var(--i) * 360ms + 600ms)}
+.days{position:absolute;right:112px;top:96px;text-align:right}
+.days b{display:block;font:750 120px/0.9 var(--display);letter-spacing:-.05em;background:linear-gradient(120deg,var(--brand-2),var(--brand));-webkit-background-clip:text;background-clip:text;color:transparent}
+.days span{font-size:19px;color:var(--fg-muted)}
+.foot{position:absolute;left:112px;bottom:64px;display:flex;align-items:center;gap:12px;font-size:20px;color:var(--fg-muted)}
+.foot svg{color:var(--success)}
+
+/* 10 Data + security */
+.flow{position:relative;height:560px}
+.flow svg.lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.flow .ln{fill:none;stroke:var(--line-strong);stroke-width:2}
+.flow .ln.live{stroke:var(--brand-2)}
+.flow .ln.csv{stroke-dasharray:7 8}
+.flow .dot{fill:var(--brand-2)}
+.sys{position:absolute;left:0;width:280px;translate:0 -50%;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);font:500 19px var(--ui);transition:transform .35s var(--ease),border-color .3s}
+.sys:hover{transform:translateX(8px);border-color:var(--brand)}
+.sys .badge{height:26px;font-size:14px;padding:0 10px}
+.flow .hubnode{left:auto;right:0;translate:0 -50%;width:240px}
+.sec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.sec>div{padding:20px;display:flex;gap:14px;border-radius:16px}
+.sec svg{color:var(--brand);margin-top:2px}
+.sec b{display:block;font-size:19px}
+.sec p{color:var(--fg-muted);font-size:16px;margin-top:3px}
+
+/* 11 Sidekick */
+.jobs{list-style:none;margin:40px 0 0;padding:0;display:flex;flex-direction:column;gap:24px}
+.jobs li{display:flex;gap:16px;color:#c8d4e6;font-size:19px;padding:14px 16px;margin:-14px -16px;border-radius:14px;transition:background .3s}
+.jobs li:hover{background:rgba(255,255,255,.05)}
+.jobs b{display:block;color:#fff;font-size:21px;margin-bottom:2px}
+.jobs svg{color:var(--side-active-fg);margin-top:3px}
+.chat{background:var(--surface);color:var(--fg);border-radius:22px;overflow:hidden;box-shadow:0 60px 120px -40px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.12);font-size:18px;--fg:light-dark(#0f1c2e,#e5ecf6);--fg-muted:light-dark(#4c5d72,#a0b0c6);--fg-faint:light-dark(#5c6d82,#8c9db4);--brand-ink:light-dark(#25589a,#9dbdf6)}
+.chat-h{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--line);font-weight:600}
+.chat-h svg{width:30px;height:30px}
+.chat-h .badge{margin-left:auto}
+.chat-b{padding:22px;display:flex;flex-direction:column;gap:16px;min-height:400px}
+.qb{align-self:flex-end;background:var(--brand-soft);color:var(--brand-ink);padding:12px 16px;border-radius:16px 16px 4px 16px;max-width:85%;min-height:50px}
+.qb .caret{display:inline-block;width:2px;height:1.1em;background:currentColor;vertical-align:-3px;margin-left:2px;animation:blink .9s step-end infinite}
+.typing{display:none;gap:6px;padding:14px 16px;border-radius:16px;background:var(--surface-3);align-self:flex-start}
+.typing i{width:8px;height:8px;border-radius:50%;background:var(--fg-faint);animation:bounce 1s ease-in-out infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bounce{50%{transform:translateY(-6px);opacity:.5}}
+.chat.typing-on .typing{display:flex}
+.ans{display:none;flex-direction:column;gap:14px}
+.chat.answered .ans{display:flex}
+.chat.answered .ans>*{animation:rise .8s var(--ease) backwards;animation-delay:calc(var(--k) * 260ms)}
+.cites{display:flex;flex-wrap:wrap;gap:8px}
+.act{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--surface-2);display:flex;flex-direction:column;gap:10px}
+.act small{color:var(--fg-muted);font-size:15px}
+.btns{display:flex;gap:10px}
+.btns span{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:10px;border:1px solid var(--line-strong);font-size:16px;font-weight:500;cursor:pointer;transition:background .2s,transform .2s var(--ease),border-color .2s}
+.btns span:hover{transform:translateY(-2px);border-color:var(--brand)}
+.btns span:first-child{background:var(--brand);color:var(--brand-fg);border-color:transparent}
+.btns span:first-child:hover{background:var(--brand-hover)}
+
+/* 12 Options */
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin-top:52px;perspective:1200px}
+.opt{position:relative;padding:34px 32px;display:flex;flex-direction:column;gap:16px;border-radius:22px;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0));transition:transform .5s var(--ease),box-shadow .5s var(--ease);transform-style:preserve-3d;will-change:transform}
+.opt:hover{--ty:-8px;box-shadow:var(--shadow-up)}
+.opt .glare{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.18),transparent 45%);opacity:0;transition:opacity .4s}
+.opt:hover .glare{opacity:1}
+.opt.rec{background:transparent;border-color:transparent;isolation:isolate}
+.opt.rec::before{content:"";position:absolute;inset:-2px;border-radius:24px;background:conic-gradient(from var(--ang),#0699d4,#2f70c5,#99cc33,#0699d4);animation:spinang 6s linear infinite;z-index:-2}
+.opt.rec::after{content:"";position:absolute;inset:1px;border-radius:21px;background:var(--surface);z-index:-1}
+.opt .tag{position:absolute;top:-16px;left:28px;background:linear-gradient(90deg,#0699d4,#2f70c5);color:#fff;font:600 14px/1 var(--ui);padding:9px 14px;border-radius:999px;box-shadow:0 8px 20px -8px #2f70c5}
+.opt h3{font:650 34px/1.05 var(--display);letter-spacing:-.025em}
+.opt .when{font:500 16px var(--mono);color:var(--fg-muted)}
+.opt ul{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:11px;font-size:18px}
+.opt li{display:flex;gap:10px}
+.opt li svg{width:22px;height:22px;color:var(--success);margin-top:2px}
+.opt .price{margin-top:auto;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.opt .price b{font:650 28px/1.1 var(--display);letter-spacing:-.02em}
+.opt .price span{font-size:16px;color:var(--fg-muted)}
+.terms{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.terms .badge{height:36px;font-size:16px;padding:0 16px}
+
+/* 13 Next */
+.need{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:22px}
+.need li{display:flex;gap:16px}
+.need li .ic{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand-ink);flex:none;transition:transform .4s var(--ease)}
+.need li:hover .ic{transform:rotate(-8deg) scale(1.08)}
+.need b{display:block;font-size:21px}
+.need p{color:var(--fg-muted);font-size:17.5px;margin-top:2px}
+.steps4{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.steps4 li{display:flex;gap:18px;align-items:center;padding:20px 22px;border-radius:16px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);font:500 20px var(--ui);transition:transform .4s var(--ease),border-color .3s}
+.steps4 li:hover{transform:translateX(10px);border-color:var(--brand)}
+.steps4 .ck{width:42px;height:42px;border-radius:50%;background:var(--brand);display:grid;place-items:center;flex:none}
+.steps4 .ck svg{width:22px;height:22px;fill:none;stroke:var(--brand-fg);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+
+/* 14 Close */
+.close{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative}
+.close h2{font-size:132px;font-weight:750;max-width:none;letter-spacing:-.045em}
+.close .lede{max-width:none;color:#c8d4e6;font-size:30px}
+.prep{display:inline-flex;align-items:center;gap:18px;margin-top:64px;padding:16px 26px;background:#fff;border-radius:18px;color:#4c5d72;font-size:18px;box-shadow:0 30px 60px -30px rgba(0,0,0,.7);transition:transform .5s var(--ease)}
+.prep:hover{transform:translateY(-4px) scale(1.02)}
+.prep img{height:54px;width:auto}
+.close .by{margin-top:28px;font:500 16px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#8fa6c6}
+
+/* Portrait screens: a narrower stage with stacked layouts */
+.deck.portrait .slide{padding:64px 48px;overflow-y:auto}
+.deck.portrait .cols,.deck.portrait .duo,.deck.portrait .opts,.deck.portrait .pains{grid-template-columns:minmax(0,1fr);gap:28px;height:auto}
+.deck.portrait .tl{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}
+.deck.portrait .tl .rail,.deck.portrait .days,.deck.portrait .foot,.deck.portrait .syn,.deck.portrait .hint{position:static;margin-top:24px}
+.deck.portrait .tl .rail{display:none}
+.deck.portrait .title h1{font-size:96px}
+.deck.portrait .close h2{font-size:86px}
+.deck.portrait .callout{position:static;margin-top:20px;width:auto}
+.deck.portrait .const{height:560px}
+.deck.portrait .flow{height:520px}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="#ffffff"/><path fill-rule="evenodd" clip-rule="evenodd" fill="#99CC33" d="M31.1946 19.3157C30.3971 18.5239 29.2947 18.0349 28.0773 18.0349C26.8599 18.0349 25.7574 18.5239 24.9599 19.3157C24.1624 20.1076 23.6675 21.2021 23.6675 22.4132C23.6675 23.6218 24.1624 24.7164 24.9599 25.5082C25.7574 26.3 26.8599 26.7891 28.0773 26.7891C29.2947 26.7891 30.3971 26.3 31.1946 25.5082C31.9921 24.7164 32.4871 23.6218 32.4871 22.4132C32.4871 21.2021 31.9921 20.1076 31.1946 19.3157Z"/><path fill-rule="evenodd" clip-rule="evenodd" fill="#2F70C5" d="M36.6059 38.3241V42.8328C36.6059 45.1314 34.713 47.0108 32.3955 47.0108H23.7589C21.4414 47.0108 19.5485 45.1314 19.5485 42.8328V38.3241C19.5485 38.3008 19.5508 38.2822 19.5532 38.2589C19.7807 36.3026 20.6767 34.549 22.009 33.2262C23.5618 31.6844 25.7081 30.7319 28.0772 30.7319C30.4463 30.7319 32.5925 31.6844 34.1453 33.2262C35.4777 34.549 36.3737 36.3026 36.6012 38.2589C36.6036 38.2822 36.6059 38.3008 36.6059 38.3241Z"/><path fill-rule="evenodd" clip-rule="evenodd" fill="#0699D4" d="M23.759 8.74261H32.3956C34.7131 8.74261 36.606 10.622 36.606 12.9206V18.5658C36.606 19.0293 36.9883 19.4089 37.4551 19.4089H43.1409C45.4561 19.4089 47.349 21.2883 47.349 23.5892V32.1642C47.349 34.4651 45.4561 36.3445 43.1409 36.3445H40.7249C40.4669 36.3445 40.2464 36.1792 40.1784 35.93C39.592 33.8247 38.4637 31.9429 36.9531 30.4408C36.2518 29.7445 35.4707 29.132 34.6216 28.615C34.4762 28.5265 34.3847 28.3937 34.3565 28.226C34.3307 28.0584 34.3729 27.9023 34.4832 27.7719C35.7147 26.3257 36.4559 24.4532 36.4559 22.4131C36.4559 20.1145 35.5176 18.0348 34.0023 16.5304C32.4847 15.0259 30.3901 14.0921 28.0773 14.0921C25.7645 14.0921 23.6698 15.0259 22.1522 16.5304C20.6369 18.0348 19.6987 20.1145 19.6987 22.4131C19.6987 24.4532 20.4399 26.3257 21.6713 27.7719C21.7816 27.9023 21.8238 28.0584 21.798 28.226C21.7699 28.3937 21.6784 28.5265 21.533 28.615C20.6838 29.132 19.9027 29.7445 19.2014 30.4408C17.6908 31.9429 16.5626 33.8247 15.9761 35.93C15.9081 36.1792 15.6876 36.3445 15.4296 36.3445H13.0136C10.6985 36.3445 8.80554 34.4651 8.80554 32.1642V23.5892C8.80554 21.2883 10.6985 19.4089 13.0136 19.4089H18.6994C19.1662 19.4089 19.5485 19.0293 19.5485 18.5658V12.9206C19.5485 10.622 21.4415 8.74261 23.759 8.74261Z"/><path fill-rule="evenodd" clip-rule="evenodd" fill="#057BA9" d="M34.6216 28.6149C35.4707 29.1319 36.2518 29.7444 36.9531 30.4408C38.4637 31.9429 39.592 33.8246 40.1784 35.9299C40.2464 36.1791 40.4669 36.3445 40.7249 36.3445H43.1409C42.653 34.9751 38.7171 29.465 34.6216 28.6149Z"/><path fill-rule="evenodd" clip-rule="evenodd" fill="#057BA9" d="M21.5329 28.6149C20.6838 29.1319 19.9027 29.7444 19.2013 30.4408C17.6907 31.9429 16.5625 33.8246 15.9761 35.9299C15.9081 36.1791 15.6876 36.3445 15.4296 36.3445H13.0135C13.5014 34.9751 17.4374 29.465 21.5329 28.6149Z"/><path fill-rule="evenodd" clip-rule="evenodd" fill="#2F70C5" d="M28.0772 0C35.8296 0 42.85 3.1207 47.9307 8.16505C53.0113 13.2094 56.1545 20.1797 56.1545 27.8767C56.1545 35.5736 53.0113 42.544 47.9307 47.5883C42.85 52.6327 35.8296 55.7534 28.0772 55.7534C20.3249 55.7534 13.3044 52.6327 8.22379 47.5883C3.14315 42.544 0 35.5736 0 27.8767C0 20.1797 3.14315 13.2094 8.22379 8.16505C13.3044 3.1207 20.3249 0 28.0772 0ZM45.123 10.9527C40.7624 6.62101 34.7341 3.94279 28.0772 3.94279C21.4203 3.94279 15.392 6.62101 11.0315 10.9527C6.66864 15.2821 3.97116 21.2673 3.97116 27.8767C3.97116 34.4861 6.66864 40.4713 11.0315 44.8007C15.392 49.1324 21.4203 51.8106 28.0772 51.8106C34.7341 51.8106 40.7624 49.1324 45.123 44.8007C49.4858 40.4713 52.1833 34.4861 52.1833 27.8767C52.1833 21.2673 49.4858 15.2821 45.123 10.9527Z"/><path fill-rule="evenodd" clip-rule="evenodd" fill="#25589A" d="M26.8598 32.2713C29.2288 32.2713 31.3751 33.2238 32.9279 34.7655C34.2579 36.0884 35.1539 37.842 35.3838 39.7983C35.3861 39.8216 35.3861 39.8402 35.3861 39.8635V44.3722C35.3861 44.9893 35.2501 45.5762 35.0061 46.1049C35.9796 45.3387 36.6059 44.1556 36.6059 42.8328V38.3241C36.6059 38.3008 36.6035 38.2822 36.6012 38.2589C36.3736 36.3026 35.4776 34.549 34.1453 33.2262C32.5925 31.6844 30.4462 30.7319 28.0771 30.7319C25.708 30.7319 23.5618 31.6844 22.009 33.2262C21.5328 33.6989 21.1153 34.2229 20.7611 34.7958C20.7705 34.7842 20.7799 34.7749 20.7893 34.7655C22.3421 33.2238 24.4883 32.2713 26.8598 32.2713Z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 20a6.5 6.5 0 0 0-3-5.5"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19.5 10 4 4 0 0 1 18 18H7Z"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M9 11V5a1.5 1.5 0 0 1 3 0v5M12 10V4a1.5 1.5 0 0 1 3 0v6M15 10V6a1.5 1.5 0 0 1 3 0v8a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-2.7L3 15a1.5 1.5 0 0 1 2.5-1.7L9 16V8a1.5 1.5 0 0 1 3 0"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6v18h12V7l-4-4Z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-split" viewBox="0 0 24 24"><path d="M4 7h6l4 10h6M4 17h6l1.5-3.7M14 7h6"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-alarm" viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><path d="M12 10v3l2 2M5 4 2 7M19 4l3 3"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></symbol>
+</svg>
+
+<div class="deck" id="deck">
+  <div class="stage" id="stage">
+
+    <!-- 1 Title -->
+    <section class="slide navy" data-title="ClearPath Hub">
+      <div class="t-grid"></div><div class="orb a"></div><div class="orb b"></div>
+      <div class="title">
+        <div class="markwrap" data-a="s"><span class="ring"></span><svg><use href="#mark"/></svg></div>
+        <div class="eyebrow" data-a>Proposal · December 2026</div>
+        <h1 data-a>ClearPath Hub</h1>
+        <p class="tag" data-a>Your whole revenue cycle, in one place.</p>
+        <div class="meta" data-a><span>Prepared for Austyn Sanchez, ClearPath Billing</span><span>By FullStack</span></div>
+        <div class="hint" data-a="f">Press <kbd>→</kbd> to begin</div>
+      </div>
+    </section>
+
+    <!-- 2 Problem -->
+    <section class="slide" data-title="Why now">
+      <div class="cols wide">
+        <div>
+          <div class="eyebrow" data-a>Why now</div>
+          <h2 data-a>Today the work lives in too many places.</h2>
+          <p class="lede" data-a>Five billing systems, spreadsheet trackers, email threads and hand-built invoices. Every month-end means stitching them back together.</p>
+        </div>
+        <div class="const" id="const" aria-label="Today's tools all connecting into ClearPath Hub"></div>
+      </div>
+    </section>
+
+    <!-- 3 Pains -->
+    <section class="slide alt" data-title="What it costs">
+      <div class="eyebrow" data-a>What that costs you</div>
+      <h2 data-a style="max-width:none">Three problems, every single month.</h2>
+      <div class="pains">
+        <div class="card pain lift" data-a><span class="ic info"><svg class="i"><use href="#i-split"/></svg></span><h3>Numbers that don't line up</h3><p>Each system has its own statuses, dates and totals, so the same month looks different depending on where you look.</p></div>
+        <div class="card pain lift" data-a><span class="ic pri"><svg class="i"><use href="#i-mail"/></svg></span><h3>Requests lost in email</h3><p>Auth and VOB requests arrive by email, with no queue, owner or deadline anyone can see.</p></div>
+        <div class="card pain lift" data-a><span class="ic attn"><svg class="i"><use href="#i-alarm"/></svg></span><h3>Problems found late</h3><p>A payer that skips its usual payday, or an auth about to lapse, is spotted after the money is already late.</p></div>
+      </div>
+      <div class="fixline" data-a="w"><svg><use href="#mark"/></svg>ClearPath Hub fixes all three, in one system.</div>
+    </section>
+
+    <!-- 4 Platform -->
+    <section class="slide navy" data-title="The platform">
+      <div class="cols" style="grid-template-columns:minmax(0,440px) minmax(0,1fr)">
+        <div>
+          <div class="eyebrow" data-a>The platform</div>
+          <h2 data-a>One view of the money.</h2>
+          <ul class="points">
+            <li data-a="l"><svg class="i"><use href="#i-check"/></svg>Every number linked to its source</li>
+            <li data-a="l"><svg class="i"><use href="#i-check"/></svg>"Not reported" is never shown as $0</li>
+            <li data-a="l"><svg class="i"><use href="#i-check"/></svg>The right view for every role</li>
+          </ul>
+        </div>
+        <div class="win" data-a="r" role="img" aria-label="ClearPath Hub Today screen with KPIs, alerts and forecast">
+          <div class="win-bar"><i></i><i></i><i></i><span>ClearPath Hub · Today</span></div>
+          <div class="app">
+            <div class="side">
+              <div class="h">Work</div><a class="on">Today</a><a>Queue</a><a>Claims</a><a>Authorizations</a><a>VOB</a>
+              <div class="h">Money</div><a>Payments</a><a>Denials</a><a>A/R</a><a>Collections</a><a>Close</a>
+            </div>
+            <div class="pg">
+              <div><div class="e">Owner · December</div><div class="t">Good morning, Austyn</div></div>
+              <div class="kpis">
+                <div class="card kpi lift"><span class="e">Collections MTD</span><span class="v" data-count="1.84" data-pre="$" data-suf="M" data-dec="2">$1.84M</span><span class="dl up">▲ 6.2% vs Nov</span></div>
+                <div class="card kpi lift"><span class="e">Month-end</span><span class="v" data-count="2.61" data-pre="$" data-suf="M" data-dec="2">$2.61M</span><span class="dl up">On pace</span></div>
+                <div class="card kpi lift"><span class="e">Open A/R</span><span class="v" data-count="4.12" data-pre="$" data-suf="M" data-dec="2">$4.12M</span><span class="dl dn">▲ 3.1% 90+</span></div>
+                <div class="card kpi lift"><span class="e">Denial rate</span><span class="v" data-count="7.4" data-suf="%" data-dec="1">7.4%</span><span class="dl up">▼ 0.8 pts</span></div>
+              </div>
+              <div class="row2">
+                <div class="card">
+                  <div class="ch">Needs you today <span class="badge attn" style="height:24px;font-size:13px"><i></i>3</span></div>
+                  <div class="alert" data-a="l" style="--d:8"><span class="dt" style="background:var(--attn)"></span><div>Aetna usually pays Harborview on Wednesdays. No check yet.<small>Cadence break · $38,400 expected</small></div></div>
+                  <div class="alert" data-a="l" style="--d:10"><span class="dt" style="background:var(--danger)"></span><div>Cigna PHP auth at Summit Path expires in 2 days<small>Concurrent review not started</small></div></div>
+                  <div class="alert" data-a="l" style="--d:12"><span class="dt" style="background:var(--info)"></span><div>Kindred Oaks VOB waiting 26 hours<small>Client portal · SLA 24h</small></div></div>
+                </div>
+                <div class="card">
+                  <div class="ch">Month-end forecast <span class="prov">CMD · Ritten</span></div>
+                  <div class="fc">
+                    <div style="height:32%;--d:0"></div><div style="height:41%;--d:1"></div><div style="height:38%;--d:2"></div><div style="height:55%;--d:3"></div><div style="height:61%;--d:4"></div><div style="height:70%;--d:5"></div><div class="p" style="height:82%;--d:6"></div><div class="p" style="height:94%;--d:7"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="syn">Synthetic data</p>
+    </section>
+
+    <!-- 5 Cadence -->
+    <section class="slide" data-title="Payer cadence">
+      <div class="cols wide">
+        <div>
+          <div class="eyebrow" data-a>Payer cadence red flags</div>
+          <h2 data-a>Know the morning a payer goes quiet.</h2>
+          <p class="lede" data-a>The Hub learns when each payer usually pays each facility, and flags the day a check doesn't arrive, before month-end is at risk.</p>
+        </div>
+        <div style="position:relative">
+          <div class="heat" id="heat"></div>
+          <div class="legend" data-a="f"><span><i style="background:var(--c2)"></i>Usual payday</span><span><i style="background:color-mix(in srgb,var(--c2) 28%,var(--surface))"></i>Sometimes</span><span><i style="background:var(--attn-soft);outline:2px solid var(--attn);outline-offset:-2px"></i>Expected, not received</span></div>
+          <div class="callout" data-a="r" style="--d:20;right:-24px;top:-150px"><div class="k">Cadence break</div><b>Aetna · Harborview · Wednesday</b><small>$38,400 expected. No ERA or check yet.</small></div>
+        </div>
+      </div>
+      <p class="syn">Synthetic data</p>
+    </section>
+
+    <!-- 6 Denials -->
+    <section class="slide alt" data-title="Denials">
+      <div class="eyebrow" data-a>Denials by remark code</div>
+      <h2 data-a style="max-width:none">See why claims are denied, and what fixing it is worth.</h2>
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:56px;margin-top:56px;align-items:start">
+        <div class="hb" id="hb"></div>
+        <div class="card win-card lift" data-a="r" style="--d:9">
+          <span class="badge pri" style="align-self:flex-start"><i></i>Biggest win this month</span>
+          <div class="big num">$46,300</div>
+          <p style="color:var(--fg-muted)">11 Cigna PHP claims at Summit Path denied for missing authorization. Rebill with the auth number on file.</p>
+          <span class="fakebtn">Create follow-ups <svg class="i"><use href="#i-arrow"/></svg></span>
+        </div>
+      </div>
+      <p class="syn">Synthetic data</p>
+    </section>
+
+    <!-- 7 Portal + queue -->
+    <section class="slide" data-title="Portal and queue">
+      <div class="eyebrow" data-a>Client portal and team queue</div>
+      <h2 data-a style="max-width:none">Your facilities get a portal. Your team gets one queue.</h2>
+      <div class="duo">
+        <div class="card panel" data-a="l">
+          <div class="ph"><h3>VOB request · Kindred Oaks</h3><span class="badge ok"><i></i>Verified</span></div>
+          <div class="track"><span class="done" style="--d:3"><b>✓</b>Submitted</span><hr><span class="done" style="--d:6"><b>✓</b>In review</span><hr><span class="done" style="--d:9"><b>✓</b>Verified</span></div>
+          <div class="msgs">
+            <div class="msg" data-a style="--d:4"><small>Kindred Oaks · 9:12</small>New PHP admit, Cigna. Can you verify benefits today?</div>
+            <div class="msg me" data-a style="--d:8"><small>ClearPath · 10:40</small>In network. Prior auth required for PHP. Findings attached.</div>
+            <div class="msg" data-a style="--d:12"><small>Kindred Oaks · 10:44</small>Perfect, starting the auth request now.</div>
+          </div>
+        </div>
+        <div class="card panel" data-a="r">
+          <div class="ph"><h3>Queue · everything with an owner</h3><span class="badge"><span class="num">24</span> open</span></div>
+          <div class="q-row" data-a style="--d:5"><span class="av">LO</span><span>Auth request · Summit Path<small>Cigna PHP · from client portal</small></span><span class="sla attn">2h left</span></div>
+          <div class="q-row" data-a style="--d:7"><span class="av">PN</span><span>Escalation · Harborview<small>Aetna no-pay, 10-day deadline</small></span><span class="sla bad">Overdue</span></div>
+          <div class="q-row" data-a style="--d:9"><span class="av">TM</span><span>Follow-up · Cedar Ridge<small>11 claims over 90 days</small></span><span class="sla info">Fri</span></div>
+          <div class="q-row" data-a style="--d:11"><span class="av">JP</span><span>Client question · Meridian House<small>Invoice for November</small></span><span class="sla ok">Done</span></div>
+        </div>
+      </div>
+      <p class="syn">Synthetic data</p>
+    </section>
+
+    <!-- 8 Built -->
+    <section class="slide alt" data-title="Already built">
+      <div class="cols" style="grid-template-columns:minmax(0,1fr) minmax(0,520px);align-items:start;height:auto">
+        <div>
+          <div class="eyebrow" data-a>Where we are</div>
+          <h2 data-a style="max-width:18ch">Planning is done. You can click through it today.</h2>
+          <div class="sub" data-a>Internal workspace</div>
+          <div class="chips" id="chipsA"></div>
+          <div class="sub" data-a>Client portal</div>
+          <div class="chips" id="chipsB"></div>
+        </div>
+        <div style="padding-top:40px">
+          <div class="sub" data-a style="margin-top:0">Every role sees what it needs</div>
+          <div class="roles">
+            <div class="card role lift" data-a="s"><h3>Owner</h3><p>Everything, including fees and forecasts.</p></div>
+            <div class="card role lift" data-a="s"><h3>Director</h3><p>Operations and finance, every facility.</p></div>
+            <div class="card role lift" data-a="s"><h3>Staff</h3><p>Their queue and facilities, on or offshore.</p></div>
+            <div class="card role lift" data-a="s"><h3>Client</h3><p>Only their own facility, enforced on the server.</p></div>
+          </div>
+          <div data-a="s"><div class="mini"><div class="ms"></div><div class="mm"><span class="mb"></span><span class="mb"></span><span class="mb"></span></div></div><div class="mini-l"><span>Light</span><span>follows your system</span><span>Dark</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9 Plan -->
+    <section class="slide" data-title="90-day plan">
+      <div class="eyebrow" data-a>How we deliver</div>
+      <h2 data-a>From prototype to production.</h2>
+      <div class="days" data-a="r"><b>90</b><span>days, signing to launch</span></div>
+      <div class="tl" id="tl"><div class="rail"><i></i></div></div>
+      <div class="foot" data-a="f" style="--d:28"><svg class="i"><use href="#i-check"/></svg>Your billing systems stay exactly where claims are filed today.</div>
+    </section>
+
+    <!-- 10 Data + security -->
+    <section class="slide alt" data-title="Data and security">
+      <div class="eyebrow" data-a>Data and security</div>
+      <h2 data-a style="max-width:none">Connected to your systems. Closed to everyone else.</h2>
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,600px);gap:64px;margin-top:40px;align-items:center">
+        <div class="flow" id="flow"></div>
+        <div class="sec">
+          <div class="card lift" data-a="r"><svg class="i"><use href="#i-shield"/></svg><span><b>BAA in place</b><p>Signed before any real data reaches us.</p></span></div>
+          <div class="card lift" data-a="r"><svg class="i"><use href="#i-cloud"/></svg><span><b>Secure hosting</b><p>Encrypted, HIPAA-eligible, in your name.</p></span></div>
+          <div class="card lift" data-a="r"><svg class="i"><use href="#i-key"/></svg><span><b>MFA sign-in</b><p>For your team and every client user.</p></span></div>
+          <div class="card lift" data-a="r"><svg class="i"><use href="#i-users"/></svg><span><b>Server-side roles</b><p>Clients see only their own facility.</p></span></div>
+          <div class="card lift" data-a="r"><svg class="i"><use href="#i-list"/></svg><span><b>Audit log</b><p>Who viewed, changed or approved what.</p></span></div>
+          <div class="card lift" data-a="r"><svg class="i"><use href="#i-eye"/></svg><span><b>Synthetic staging</b><p>Test environments never hold PHI.</p></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 Sidekick -->
+    <section class="slide navy" data-title="AI Sidekick" id="sk">
+      <div class="cols" style="grid-template-columns:minmax(0,520px) minmax(0,1fr)">
+        <div>
+          <div class="eyebrow" data-a>AI Sidekick · Option A or Phase 2</div>
+          <h2 data-a>Ask your numbers. Approve the work.</h2>
+          <ul class="jobs">
+            <li data-a="l"><svg class="i"><use href="#i-chat"/></svg><span><b>Ask the numbers</b>Plain-English answers, every figure linked to its source.</span></li>
+            <li data-a="l"><svg class="i"><use href="#i-pen"/></svg><span><b>Draft the routine work</b>Month-end invoices from your templates, appeals, portal replies.</span></li>
+            <li data-a="l"><svg class="i"><use href="#i-hand"/></svg><span><b>Approve, then act</b>Nothing happens until a person clicks approve.</span></li>
+          </ul>
+        </div>
+        <div class="chat" id="chat" data-a="r" role="img" aria-label="Sidekick answering a question about Summit Path denials, with sources and an approval card">
+          <div class="chat-h"><svg><use href="#mark"/></svg>Sidekick<span class="badge pri"><i></i>Denials · December</span></div>
+          <div class="chat-b">
+            <div class="qb"><span id="qtext"></span><span class="caret"></span></div>
+            <div class="typing"><i></i><i></i><i></i></div>
+            <div class="ans">
+              <p style="--k:0">Denials rose from <b class="num">5.9%</b> to <b class="num">9.2%</b>. Most of the increase is <b>CO-197, no authorization</b>, on Cigna PHP claims after the payer's November policy change: 11 claims, <b class="num">$46,300</b>.</p>
+              <div class="cites" style="--k:1"><span class="prov">Denials · Summit Path</span><span class="prov">CMD · ERA 12/09</span><span class="prov">Auth tracker</span></div>
+              <div class="act" style="--k:2"><b>Create follow-ups for 11 claims</b><small>Assign to Luis O. · Due Friday · Rebill with auth number</small><div class="btns"><span>Approve</span><span>Edit</span><span>Dismiss</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="syn">Example with synthetic data</p>
+    </section>
+
+    <!-- 12 Options -->
+    <section class="slide alt" data-title="Options">
+      <div class="eyebrow" data-a>Options</div>
+      <h2 data-a style="max-width:none">Choose how to start.</h2>
+      <div class="opts">
+        <article class="card opt rec tilt" data-a="s">
+          <span class="glare"></span><span class="tag">Recommended start</span>
+          <h3>Platform</h3><span class="when">90 days</span>
+          <ul>
+            <li><svg class="i"><use href="#i-check"/></svg>The complete Hub and client portal</li>
+            <li><svg class="i"><use href="#i-check"/></svg>Live CollaborateMD and Ritten connections</li>
+            <li><svg class="i"><use href="#i-check"/></svg>CSV import for every other system</li>
+            <li><svg class="i"><use href="#i-check"/></svg>Invoicing with online payment</li>
+            <li><svg class="i"><use href="#i-check"/></svg>HIPAA hosting, MFA, audit log</li>
+            <li><svg class="i"><use href="#i-check"/></svg>Sidekick-ready, no rework</li>
+          </ul>
+          <!-- PRICE: replace "Fixed price" with the final number -->
+          <div class="price"><b>Fixed price</b><span>Paid at signing</span></div>
+        </article>
+        <article class="card opt tilt" data-a="s">
+          <span class="glare"></span>
+          <h3>Platform + Sidekick</h3><span class="when">90 days</span>
+          <ul>
+            <li><svg class="i"><use href="#i-check"/></svg>Everything in Platform</li>
+            <li><svg class="i"><use href="#i-check"/></svg>Ask your numbers, with sources</li>
+            <li><svg class="i"><use href="#i-check"/></svg>Drafted invoices, appeals, replies</li>
+            <li><svg class="i"><use href="#i-check"/></svg>Approved actions, fully audited</li>
+          </ul>
+          <!-- PRICE -->
+          <div class="price"><b>Fixed price</b><span>Paid at signing</span></div>
+        </article>
+        <article class="card opt tilt" data-a="s">
+          <span class="glare"></span>
+          <h3>Sidekick, Phase 2</h3><span class="when">4–6 weeks after launch</span>
+          <ul>
+            <li><svg class="i"><use href="#i-check"/></svg>Added once your real data is live</li>
+            <li><svg class="i"><use href="#i-check"/></svg>Part 1: questions and drafting</li>
+            <li><svg class="i"><use href="#i-check"/></svg>Part 2: approved actions</li>
+            <li><svg class="i"><use href="#i-check"/></svg>Together or one at a time</li>
+          </ul>
+          <!-- PRICE -->
+          <div class="price"><b>Fixed price</b><span>Paid when it starts</span></div>
+        </article>
+      </div>
+      <div class="terms" data-a="f" style="--d:8"><span class="badge">Hosting and support: monthly retainer</span><span class="badge">Cloud and AI usage at cost</span><span class="badge">Changes by simple change request</span></div>
+    </section>
+
+    <!-- 13 Next -->
+    <section class="slide" data-title="Next steps">
+      <div class="eyebrow" data-a>Getting started</div>
+      <h2 data-a style="max-width:none">What happens next.</h2>
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;margin-top:56px">
+        <ul class="need">
+          <li data-a="l"><span class="ic"><svg class="i"><use href="#i-key"/></svg></span><span><b>Vendor access on day one</b><p>CollaborateMD and Ritten API access and data dictionaries. These take longest.</p></span></li>
+          <li data-a="l"><span class="ic"><svg class="i"><use href="#i-file"/></svg></span><span><b>A signed BAA</b><p>No real patient data shared until it's in place.</p></span></li>
+          <li data-a="l"><span class="ic"><svg class="i"><use href="#i-users"/></svg></span><span><b>A few key decisions</b><p>What clients can see, the collections date basis, payroll in or out.</p></span></li>
+          <li data-a="l"><span class="ic"><svg class="i"><use href="#i-clock"/></svg></span><span><b>Quick reviews</b><p>Sign-offs within two business days, and time for field mapping.</p></span></li>
+        </ul>
+        <ol class="steps4">
+          <li data-a="r"><span class="ck"><svg viewBox="0 0 24 24"><path class="draw" pathLength="1" d="M20 6 9 17l-5-5"/></svg></span>Choose an option together</li>
+          <li data-a="r"><span class="ck"><svg viewBox="0 0 24 24"><path class="draw" pathLength="1" d="M20 6 9 17l-5-5"/></svg></span>Sign the agreement and the BAA</li>
+          <li data-a="r"><span class="ck"><svg viewBox="0 0 24 24"><path class="draw" pathLength="1" d="M20 6 9 17l-5-5"/></svg></span>Request CollaborateMD and Ritten access</li>
+          <li data-a="r"><span class="ck"><svg viewBox="0 0 24 24"><path class="draw" pathLength="1" d="M20 6 9 17l-5-5"/></svg></span>Kick off: finish the interface with your team</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 14 Close -->
+    <section class="slide navy" data-title="Let's build it">
+      <div class="t-grid"></div><div class="orb a"></div><div class="orb b"></div>
+      <div class="close">
+        <div class="markwrap" data-a="s" style="margin-bottom:36px"><span class="ring"></span><svg><use href="#mark"/></svg></div>
+        <h2 data-a>Let's build it.</h2>
+        <p class="lede" data-a>One place for the whole revenue cycle.</p>
+        <div class="prep" data-a="s"><span>Prepared for</span><img src="/lp/8ae99670a4435e0836e7750f7fec2cc5/clearpath-billing-logo.svg" alt="ClearPath Billing"></div>
+        <div class="by" data-a="f">FullStack · Confidential</div>
+      </div>
+    </section>
+
+    <div class="sweep" id="sweep"></div>
+  </div>
+</div>
+
+<div class="prog" id="prog"></div>
+<nav class="hud" id="hud" aria-label="Slide controls">
+  <button id="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+  <span class="count" id="count" aria-live="polite">1 / 14</span>
+  <button id="next" aria-label="Next slide"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+  <button id="ovb" aria-label="All slides (O)" title="All slides (O)"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></button>
+  <button id="fsb" aria-label="Full screen (F)" title="Full screen (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</nav>
+<div class="brandtag"><svg><use href="#mark"/></svg>ClearPath Hub · Proposal</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const deck=$('#deck'),stage=$('#stage'),slides=[...stage.querySelectorAll('.slide')];
+const N=slides.length;let cur=0,ov=false,SW=1600,SH=900,lock=0;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const icon=n=>`<svg class="i"><use href="#${n}"/></svg>`;
+
+/* Generated content */
+const tools=['CollaborateMD','Ritten','TherapyNotes','AdvancedMD','SimplePractice','Auth tracker sheets','Email requests','Invoice templates','Separate dashboards','Payroll exports'];
+{
+  const c=$('#const');const W=860,H=640,cx=W/2,cy=H/2;let lines='',nodes='';
+  tools.forEach((t,i)=>{
+    const a=-Math.PI/2+i*2*Math.PI/tools.length,x=cx+Math.cos(a)*350,y=cy+Math.sin(a)*262;
+    const p=`M${x.toFixed(1)} ${y.toFixed(1)} L${cx} ${cy}`;
+    lines+=`<path class="ln draw" pathLength="1" d="${p}" style="--d:${4+i}"/><circle class="dot" r="4.5"><animateMotion dur="${2.4+(i%3)*.5}s" begin="${(i*.37).toFixed(2)}s" repeatCount="indefinite" path="${p}"/></circle>`;
+    nodes+=`<div class="node" data-a="s" style="left:${x/W*100}%;top:${y/H*100}%;--d:${3+i}"><span style="animation-delay:${-i*.6}s">${t}</span></div>`;
+  });
+  c.innerHTML=`<svg class="lines" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${lines}</svg>${nodes}<div class="hubnode" data-a="s" style="--d:16"><svg><use href="#mark"/></svg><b>ClearPath Hub</b><small>One system, one source of truth</small></div>`;
+}
+{
+  const days=['Mon','Tue','Wed','Thu','Fri'];
+  const rows=[['Aetna',[0,1,'x',1,0]],['Cigna',[2,0,1,0,3]],['Anthem BCBS',[0,3,1,0,1]],['Optum / UHC',[1,0,0,3,1]],['Humana',[0,2,0,1,2]],['Molina',[3,0,1,0,0]]];
+  const tip={'0':'Rarely pays','1':'Sometimes pays','2':'Often pays','3':'Usual payday','x':'Expected today, not received'};
+  let h='<span></span>'+days.map(d=>`<span class="hd" data-a="f">${d}</span>`).join('');
+  rows.forEach(([p,v],r)=>{h+=`<span class="py" data-a="l" style="--d:${2+r}">${p}</span>`+v.map((x,c)=>`<span class="cell ${x==='x'?'x':x?'l'+x:''}" data-a="s" data-tip="${p} · ${days[c]}: ${tip[x]}" style="--d:${3+r+c}"></span>`).join('')});
+  $('#heat').innerHTML=h;
+}
+{
+  const d=[['CO-197','No authorization',82,'$146,200','31%'],['CO-27','Coverage terminated',56,'$98,900','21%'],['CO-16','Missing information',40,'$70,600','15%'],['CO-50','Not medically necessary',29,'$51,800','11%'],['PR-204','Not covered by plan',21,'$37,600','8%']];
+  const col=['var(--c1)','var(--c2)','var(--c3)','var(--c4)','var(--c6)'];
+  $('#hb').innerHTML=d.map((r,i)=>`<div class="r" data-a="l" style="--d:${2+i}"><span class="cd">${r[0]}<small>${r[1]}</small></span><span class="tr"><i style="width:${r[2]}%;background:${col[i]}"></i></span><span class="amt">${r[3]}<small>${r[4]}</small></span></div>`).join('');
+}
+{
+  const a=['Today','Queue','Claims','Patients','Authorizations','VOB','Payments','Denials','A/R','Collections','Month-end close','Facilities','Payers','Team','Integrations','Admin'];
+  const b=['Facility dashboard','Claims lookup','Auth and VOB requests','Invoices'];
+  $('#chipsA').innerHTML=a.map((t,i)=>`<span class="chip" data-a="s" style="--d:${3+i*.6}">${t}</span>`).join('');
+  $('#chipsB').innerHTML=b.map((t,i)=>`<span class="chip pt" data-a="s" style="--d:${13+i*.6}">${t}</span>`).join('');
+}
+{
+  const s=[['Finish the interface','Lock every screen and workflow with your team, on safe synthetic data.','You sign off the product'],['Foundations','HIPAA hosting, automated testing and deploys, data dictionary, data model, API.','Architecture review'],['Backend','Secure login, roles, every module\'s data and rules, notifications, audit log.','Live in staging'],['Integrations','Live CollaborateMD and Ritten, plus CSV import for the rest.','Real data flowing'],['Connect and invoice','The interface on the real backend, invoicing and online payment.','End-to-end workflows'],['Harden and launch','QA, security testing, your team\'s testing, tracker import, go-live.','Production launch']];
+  $('#tl').insertAdjacentHTML('beforeend',s.map((x,i)=>`<div class="st" style="--i:${i}"><span class="k">${icon('i-check')}</span><h3>${x[0]}</h3><p>${x[1]}</p><span class="out">${x[2]}</span></div>`).join(''));
+}
+{
+  const f=$('#flow');const W=640,H=560;const sys=[['CollaborateMD','live'],['Ritten','live'],['TherapyNotes','csv'],['AdvancedMD','csv'],['SimplePractice','csv']];
+  let l='',n='';
+  sys.forEach(([s,k],i)=>{
+    const y=60+i*110,x1=280,x2=W-240,ym=H/2;const p=`M${x1} ${y} C${x1+90} ${y},${x2-90} ${ym},${x2} ${ym}`;
+    l+=`<path class="ln ${k} draw" pathLength="1" d="${p}" style="--d:${5+i}"/>`+(k==='live'?`<circle class="dot" r="5"><animateMotion dur="1.9s" begin="${i*.5}s" repeatCount="indefinite" path="${p}"/></circle>`:'');
+    n+=`<div class="sys" data-a="l" style="top:${y/H*100}%;--d:${3+i}">${s}<span class="badge ${k==='live'?'ok':'pri'}"><i></i>${k==='live'?'Live API':'CSV'}</span></div>`;
+  });
+  f.innerHTML=`<svg class="lines" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${l}</svg>${n}<div class="hubnode" data-a="s" style="top:50%;--d:11"><svg><use href="#mark"/></svg><b>ClearPath Hub</b><small>Saved field mappings</small></div>`;
+}
+
+/* Stagger: give each [data-a] without an explicit delay its order within the slide */
+slides.forEach(s=>{let k=0;s.querySelectorAll('[data-a]').forEach(el=>{if(!el.style.getPropertyValue('--d'))el.style.setProperty('--d',k);k++})});
+
+/* Fit the stage to the window */
+function fit(){
+  const W=innerWidth,H=innerHeight,portrait=W/H<.9;
+  deck.classList.toggle('portrait',portrait);
+  SW=portrait?820:1600;SH=portrait?Math.round(820*H/W):900;
+  stage.style.width=SW+'px';stage.style.height=SH+'px';
+  const s=Math.min(W/SW,H/SH);
+  stage.style.transform=`translate(${(W-SW*s)/2}px,${(H-SH*s)/2}px) scale(${s})`;
+  if(ov)layoutOv();
+}
+
+/* Count-ups */
+function countUp(sl){
+  sl.querySelectorAll('[data-count]').forEach(el=>{
+    const to=+el.dataset.count,dec=+el.dataset.dec||0,pre=el.dataset.pre||'',suf=el.dataset.suf||'';
+    if(reduce){el.textContent=pre+to.toFixed(dec)+suf;return}
+    const t0=performance.now()+700,dur=1400;
+    const step=t=>{const p=Math.min(1,Math.max(0,(t-t0)/dur)),e=1-Math.pow(1-p,4);el.textContent=pre+(to*e).toFixed(dec)+suf;if(p<1&&sl.classList.contains('active'))requestAnimationFrame(step);else el.textContent=pre+to.toFixed(dec)+suf};
+    requestAnimationFrame(step);
+  });
+}
+
+/* Sidekick conversation */
+let chatTimers=[];
+function runChat(){
+  const chat=$('#chat'),q=$('#qtext'),text='Why are Summit Path denials up this month?';
+  chatTimers.forEach(clearTimeout);chatTimers=[];chat.classList.remove('typing-on','answered');q.textContent='';
+  if(reduce){q.textContent=text;chat.classList.add('answered');return}
+  let i=0;const T=(f,ms)=>chatTimers.push(setTimeout(f,ms));
+  const type=()=>{q.textContent=text.slice(0,++i);if(i<text.length)T(type,34+Math.random()*30);else T(()=>{chat.classList.add('typing-on');T(()=>{chat.classList.remove('typing-on');chat.classList.add('answered')},1300)},350)};
+  T(type,1300);
+}
+
+/* Navigation */
+const prog=$('#prog'),count=$('#count'),sweep=$('#sweep');
+function show(i,fromHash){
+  i=Math.max(0,Math.min(N-1,i));
+  const was=cur,kindChange=slides[was].classList.contains('navy')!==slides[i].classList.contains('navy');
+  cur=i;
+  slides.forEach((s,k)=>{s.classList.toggle('active',k===i);s.classList.toggle('before',k<i)});
+  prog.style.width=((i+1)/N*100)+'%';
+  count.textContent=`${i+1} / ${N}`;
+  document.title=`${slides[i].dataset.title} · ClearPath Hub pitch`;
+  if(!fromHash)history.replaceState(null,'','#'+(i+1));
+  if(kindChange&&was!==i&&!reduce&&!ov){sweep.classList.remove('run');void sweep.offsetWidth;sweep.classList.add('run')}
+  countUp(slides[i]);
+  if(slides[i].id==='sk')runChat();
+}
+const go=d=>{if(ov)return;const now=Date.now();if(now-lock<450)return;lock=now;show(cur+d)};
+
+/* Overview grid: every slide zooms out into place */
+function layoutOv(){
+  const cols=SW>SH?4:2,rows=Math.ceil(N/cols),gap=SW*0.02;
+  const sc=Math.min((SW-gap*(cols+1))/cols/SW,(SH-gap*(rows+1))/rows/SH);
+  const tw=SW*sc,th=SH*sc,ox=(SW-(cols*tw+(cols-1)*gap))/2,oy=(SH-(rows*th+(rows-1)*gap))/2;
+  slides.forEach((s,k)=>{const c=k%cols,r=Math.floor(k/cols);s.style.transform=`translate(${ox+c*(tw+gap)}px,${oy+r*(th+gap)}px) scale(${sc})`});
+}
+function toggleOv(on){
+  ov=on??!ov;deck.classList.toggle('ov',ov);
+  if(ov)layoutOv();else slides.forEach(s=>s.style.transform='');
+}
+slides.forEach((s,k)=>s.addEventListener('click',()=>{if(ov){toggleOv(false);show(k)}}));
+
+addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  const k=e.key;
+  if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(k)){e.preventDefault();go(1)}
+  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){e.preventDefault();go(-1)}
+  else if(k==='Home'){show(0)}else if(k==='End'){show(N-1)}
+  else if(k==='o'||k==='O'){toggleOv()}
+  else if(k==='Escape'&&ov){toggleOv(false)}
+  else if(k==='f'||k==='F'){fs()}
+});
+$('#prev').onclick=()=>go(-1);$('#next').onclick=()=>go(1);$('#ovb').onclick=()=>toggleOv();
+const fs=()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch(()=>{});else document.exitFullscreen?.()};
+$('#fsb').onclick=fs;
+
+let wheelAt=0;
+addEventListener('wheel',e=>{if(ov)return;const t=Date.now();if(Math.abs(e.deltaY)<18||t-wheelAt<900)return;wheelAt=t;show(cur+(e.deltaY>0?1:-1))},{passive:true});
+let tx=null,ty=null;
+addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))go(dx<0?1:-1);tx=null},{passive:true});
+
+/* Tilt and glare on option cards */
+document.querySelectorAll('.tilt').forEach(c=>{
+  c.addEventListener('mousemove',e=>{if(reduce||ov)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.setProperty('--ry',((x-.5)*10)+'deg');c.style.setProperty('--rx',((.5-y)*8)+'deg');c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%')});
+  c.addEventListener('mouseleave',()=>{c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')});
+});
+
+/* Controls fade when idle */
+const hud=$('#hud');let idleT;
+const wake=()=>{hud.classList.remove('idle');clearTimeout(idleT);idleT=setTimeout(()=>hud.classList.add('idle'),2600)};
+addEventListener('mousemove',wake);addEventListener('keydown',wake);wake();
+
+addEventListener('resize',fit);
+addEventListener('hashchange',()=>{const n=parseInt(location.hash.slice(1),10);if(n&&n-1!==cur)show(n-1,true)});
+fit();
+const start=parseInt(location.hash.slice(1),10);
+show(start&&start<=N?start-1:0,true);
+}
+</script>
+</body>
+</html>
