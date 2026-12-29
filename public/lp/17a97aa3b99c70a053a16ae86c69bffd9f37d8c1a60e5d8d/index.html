@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Private page</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#102f2a;color:#fff;font:18px/1.5 system-ui,sans-serif;text-align:center;padding:24px;box-sizing:border-box}</style></head>
+<body><p id="m">Opening…</p><script>
+(async () => {
+  const say = (t) => { document.getElementById("m").textContent = t }
+  const key = location.hash.slice(1).split("/")[0]
+  if (!/^[\w-]{43}$/.test(key)) return say("This link is incomplete. Please use the full link you were sent.")
+  let data
+  try { const r = await fetch("/lp/17a97aa3b99c70a053a16ae86c69bffd9f37d8c1a60e5d8d/page.bin"); if (!r.ok) throw 0; data = new Uint8Array(await r.arrayBuffer()) } catch { return say("The page didn't load. Please check your connection and try again.") }
+  try {
+    const raw = Uint8Array.from(atob(key.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0))
+    const k = await crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"])
+    const html = new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: data.slice(0, 12) }, k, data.slice(12)))
+    document.open(); document.write(html); document.close()
+  } catch { say("This link isn't right. Please use the full link you were sent.") }
+})()
+</script></body></html>
